@@ -3,7 +3,14 @@ import '../core/app_theme.dart';
 
 class YkbTopHeader extends StatelessWidget {
   final String userName;
+
   const YkbTopHeader({super.key, required this.userName});
+
+  void _showNotifications(BuildContext context) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('لا توجد إشعارات جديدة حالياً')),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +25,6 @@ class YkbTopHeader extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              // شعار YKB الرسمي
               Row(
                 children: [
                   ClipRRect(
@@ -41,11 +47,7 @@ class YkbTopHeader extends StatelessWidget {
                 ],
               ),
               IconButton(
-                onPressed: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('لا توجد إشعارات جديدة حالياً')),
-                  );
-                },
+                onPressed: () => _showNotifications(context),
                 icon: const Badge(
                   child: Icon(Icons.notifications_outlined, color: AppColors.primaryBlue),
                 ),
@@ -53,7 +55,6 @@ class YkbTopHeader extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 10),
-          // رسالة الترحيب بمالك الحساب
           Row(
             children: [
               const CircleAvatar(
