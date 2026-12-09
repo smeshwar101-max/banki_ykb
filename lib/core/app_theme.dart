@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class AppColors {
-  // الهوية البصرية المستوحاة من شعار YKB (الأزرق الملكي والأبيض والرمادي الفضي)
   static const Color primaryBlue = Color(0xFF0066B2);
   static const Color darkBlue = Color(0xFF004A82);
   static const Color lightBlue = Color(0xFFEAF4FC);
@@ -18,15 +17,17 @@ class AppColors {
 
 class AppTheme {
   static ThemeData get lightTheme {
+    final colorScheme = ColorScheme.fromSeed(
+      seedColor: AppColors.primaryBlue,
+      primary: AppColors.primaryBlue,
+      surface: AppColors.white,
+    );
+
     return ThemeData(
       useMaterial3: true,
       primaryColor: AppColors.primaryBlue,
       scaffoldBackgroundColor: AppColors.background,
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: AppColors.primaryBlue,
-        primary: AppColors.primaryBlue,
-        surface: AppColors.white,
-      ),
+      colorScheme: colorScheme,
       textTheme: GoogleFonts.ibmPlexSansArabicTextTheme(),
       appBarTheme: const AppBarTheme(
         backgroundColor: AppColors.white,
