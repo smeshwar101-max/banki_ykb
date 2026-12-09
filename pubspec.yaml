@@ -1,6 +1,7 @@
-name: banki_wallet
-description: محفظة بنكي - تطبيق محفظة مالية إلكترونية متكاملة للسوق اليمني بشعار YKB
+name: banki_wallet_ykb
+description: "محفظة بنكي (YKB) - تطبيق محفظة مالية للسوق اليمني"
 publish_to: 'none'
+
 version: 1.0.0+1
 
 environment:
@@ -21,5 +22,7 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+
   assets:
     - assets/images/ykb_logo.jpg
+
