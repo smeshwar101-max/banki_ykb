@@ -1,80 +1,59 @@
-import 'package:flutter/material.dart';
-import '../core/app_theme.dart';
-
-class YkbTopHeader extends StatelessWidget {
-  final String userName;
-
-  const YkbTopHeader({super.key, required this.userName});
-
-  void _showNotifications(BuildContext context) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('لا توجد إشعارات جديدة حالياً')),
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      decoration: const BoxDecoration(
-        color: AppColors.white,
-        border: Border(bottom: BorderSide(color: Color(0xFFEDF2F7))),
-      ),
-      child: Column(
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
-                children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(8),
-                    child: Image.asset(
-                      'assets/images/ykb_logo.jpg',
-                      height: 36,
-                      fit: BoxFit.contain,
-                    ),
+              InkWell(
+                onTap: _toggleBalanceVisibility,
+                borderRadius: BorderRadius.circular(30),
+                child: Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withOpacity(0.2),
+                    shape: BoxShape.circle,
                   ),
-                  const SizedBox(width: 10),
-                  const Text(
-                    'محفظة بنكي',
-                    style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.primaryBlue,
-                    ),
+                  child: Icon(
+                    _showBalance ? Icons.visibility_off : Icons.search,
+                    color: Colors.white,
+                    size: 22,
                   ),
-                ],
-              ),
-              IconButton(
-                onPressed: () => _showNotifications(context),
-                icon: const Badge(
-                  child: Icon(Icons.notifications_outlined, color: AppColors.primaryBlue),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 10),
-          Row(
-            children: [
-              const CircleAvatar(
-                radius: 18,
-                backgroundColor: AppColors.lightBlue,
-                child: Icon(Icons.person, color: AppColors.primaryBlue, size: 22),
-              ),
-              const SizedBox(width: 10),
-              Text(
-                'مرحباً، $userName',
-                style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.textDark,
                 ),
               ),
             ],
           ),
         ],
       ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        SizedBox(
+          height: 145,
+          child: PageView.builder(
+            controller: _pageController,
+            itemCount: widget.balances.length,
+            onPageChanged: (index) {
+              setState(() => _activePage = index);
+            },
+            itemBuilder: (context, index) => _buildBalanceCard(widget.balances[index]),
+          ),
+        ),
+        const SizedBox(height: 6),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: List.generate(
+            widget.balances.length,
+            (index) => AnimatedContainer(
+              duration: const Duration(milliseconds: 250),
+              margin: const EdgeInsets.symmetric(horizontal: 4),
+              height: 7,
+              width: _activePage == index ? 22 : 7,
+              decoration: BoxDecoration(
+                color: _activePage == index ? AppColors.primaryBlue : AppColors.silverGrey,
+                borderRadius: BorderRadius.circular(10),
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
