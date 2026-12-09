@@ -2179,4 +2179,3 @@ class SettingsScreen extends StatelessWidget {
 }
 ```[span_18](start_span)[span_18](end_span)
 
-* **طريقة الإنشاء السريعة في GitHub:** افتح المستودع `banki_ykb` ثم اختر **Add file** ثم **Create new file**، واكتب اسم المسار الكامل (مثل `lib/main.dart`) في حقل الاسم، ثم الصق الكود واضغط **Commit changes**[span_19](start_span)[span_19](end_span)[span_20](start_span)[span_20](end_span).
